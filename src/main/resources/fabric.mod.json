@@ -6,6 +6,7 @@
   "description": "v${version} - Record your gameplay client-side to review and analyse every detail (packets no video)",
   "authors": ["EnderLumi"],
   "license": "GPL-3.0-or-later",
+  "icon": "assets/gamerewind/icon.png",
   "environment": "client",
   "mixins": [
     "gamerewind.mixins.json"

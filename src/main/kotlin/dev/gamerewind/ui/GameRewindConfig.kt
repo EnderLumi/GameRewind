@@ -17,7 +17,7 @@ const val GAMEREWIND_CONFIG_ID: String = "gamerewind.json"
  * The mod's page in the OneConfig menu (Right Shift). Every text has a translation key (see [Lang]); the plain
  * English text is the fallback. Options are added milestone by milestone (full list: specification 9.8).
  */
-object GameRewindConfig : KtConfig(GAMEREWIND_CONFIG_ID, "GameRewind", Config.Category.OTHER) {
+object GameRewindConfig : KtConfig(GAMEREWIND_CONFIG_ID, "GameRewind", Config.Category.OTHER, "/assets/gamerewind/icon.svg") {
     private const val RECORDINGS = "Recordings"
     private const val GAMES = "Game Recordings"
     private const val CLIPS = "Clips"

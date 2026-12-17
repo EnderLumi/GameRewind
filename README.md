@@ -1,3 +1,5 @@
+<p align="center"><img src="branding/logo-512.png" width="128" alt="GameRewind logo"></p>
+
 # GameRewind
 
 A client-side replay mod for **Minecraft 1.8.9** (Ornithe + OneConfig). GameRewind records your games as network

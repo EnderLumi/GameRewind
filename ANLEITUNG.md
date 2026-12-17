@@ -641,6 +641,12 @@ Was getestet werden soll, steht wieder in **`TESTLISTE.md`** (oben das Neue von 
 - **Repariert:** Die Meldung „Spiel aufgenommen“ (und „Aufnahme gespeichert“) zeigt jetzt dieselbe Länge wie die
   Übersicht. Vorher zählte sie die Sekunden vor dem Spiel mit (6 bis 29 Sekunden zu viel).
 
+## 28. Version 0.9.10
+
+- **Logo:** GameRewind hat jetzt ein eigenes Logo: ein Zurückspul-Pfeil in Blau (#18759e) auf Schwarz. Du siehst es in
+  der Mod-Liste, auf der GameRewind-Karte im OneConfig-Menü und oben in der README. Die Originaldatei liegt in
+  `branding/logo.svg` (zum Ändern, z. B. mit Inkscape), dazu `branding/logo-512.png` als Bild für GitHub.
+
 ## Was in den Ordnern liegt
 
 | Ordner/Datei | Wofür |

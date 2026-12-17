@@ -1,6 +1,6 @@
-# GameRewind – Testliste (Stand 0.9.9)
+# GameRewind – Testliste (Stand 0.9.10)
 
-Hier steht, was du noch ausprobieren sollst: oben das Neue von 0.9.9, darunter, was von früher noch offen ist. Du
+Hier steht, was du noch ausprobieren sollst: oben das Neue von 0.9.10, darunter, was von früher noch offen ist. Du
 musst nicht alles an einem Tag machen. Hak ab, was du geschafft hast (`[ ]` → `[x]`), und sag mir dann, was dir
 aufgefallen ist.
 
@@ -9,24 +9,19 @@ aufgefallen ist.
 - **Logs musst du mir nie schicken.** Ich komme an deinen OneClient-Ordner. Sag mir nur ungefähr Datum und Uhrzeit,
   wenn etwas komisch war.
 
-Ungefähre Dauer: Teil A etwa 5 Minuten, der Rest so viel du magst.
+Ungefähre Dauer: Teil A etwa 1 Minute, der Rest so viel du magst.
 
 ---
 
 ## Teil 0 – Vorbereitung (2 Minuten)
 
 - [x] **Wichtig:** Doppelklick auf `BAUEN.bat`, am Ende steht grün **FERTIG**.
-- [x] **Wichtig:** In der Mod-Liste steht **GameRewind 0.9.9**.
+- [x] **Wichtig:** In der Mod-Liste steht **GameRewind 0.9.10**.
 - [x] **Wichtig:** Lass im Tab „Spielaufnahmen“ das **Erkennungs-Debug-Log an** (wie bisher).
 
-## Teil A – Neu in 0.9.9 (5 Minuten)
+## Teil A – Neu in 0.9.10 (1 Minute)
 
-- [x] **Wichtig:** **Aufnahmen-Übersicht** mit „Lange Zeilen in der Übersicht bewegen sich“ **an**, ein Stück nach
-  unten scrollen: Keine Zeile ist mehr **über oder unter** dem Listenkasten zu sehen (wie auf deinem Screenshot).
-  Die langen Zeilen laufen weiter hin und her.
-- [x] **Wichtig:** Nach einem Spiel (z. B. Sumo): Die **Zeit in der Meldung** unten rechts ist dieselbe wie in der
-  Übersicht.
-- [x] **Wenn Zeit ist:** Dasselbe bei einer Aufnahme mit **F9** (Meldung „Aufnahme gespeichert“).
+- [x] **Wichtig:** Das **Logo** ist in der Mod-Liste und auf der GameRewind-Karte im **OneConfig-Menü** zu sehen.
 
 ## Teil B – Noch offen
 
@@ -42,9 +37,6 @@ Ungefähre Dauer: Teil A etwa 5 Minuten, der Rest so viel du magst.
 - [ ] **Wichtig:** Im Event-Replay: Auf der Zeitleiste ist **deine Runde** weiß markiert, deine Kills grün.
 - [ ] **Wichtig:** Wenn du ein Event mal **gewinnst**: Sag mir Datum und Uhrzeit. Wie ein gewonnenes Event endet, weiß
   ich noch nicht.
-- [x] **Wenn Zeit ist:** „GUI-Größe im Video“ auf **2×** stellen und exportieren: Das HUD ist klein. Danach wieder auf
-  Auto.
-- [x] **Wenn Zeit ist:** Ein Video mit Größe **„Fenster“**.
 
 ## Schon erledigt (danke!)
 
@@ -58,7 +50,8 @@ Spieler-Sicht · Geräusche entfernter Spieler (Bridge, Angel) · Export-Fenster
 Export abbrechen · Replay-Datei exportieren · eine Stunde am Stück spielen · weitere Geräusche von weit weg (TNT,
 Perlen, Tränke …) · 0.9.7: Video aus der freien Kamera (Platz, Teleport, aus einer Spieler-Sicht), keine Armorstands im
 Video, graue Meldung (auch über der Leiste, nicht im Video), Übersicht ohne „Spiel“, F9 und Clips, Sumo-Runden, Spiele
-ab 9 Sekunden · 0.9.8: Tempo der laufenden Zeilen, Schalter aus = abgeschnitten.
+ab 9 Sekunden · 0.9.8: Tempo der laufenden Zeilen, Schalter aus = abgeschnitten · 0.9.9: Liste bleibt im Kasten,
+Zeit in der Meldung (Spiel und F9) · GUI-Größe 2× im Video · Video in Größe „Fenster“.
 
 ---
 
@@ -66,7 +59,7 @@ ab 9 Sekunden · 0.9.8: Tempo der laufenden Zeilen, Schalter aus = abgeschnitten
 
 Eine kurze Nachricht reicht, zum Beispiel:
 
-> Liste bleibt im Kasten. Zeit in der Meldung stimmt. Turnier am 18.12. 20:10 war drin. Unsichtbar einmal: 18.12.
+> Logo ist da. Turnier am 18.12. 20:10 war drin. Unsichtbar einmal: 18.12.
 > 18:05, Replay-Zeit 0:42, Sicht des Gegners, keine Meldung.
 
 Wichtig sind:

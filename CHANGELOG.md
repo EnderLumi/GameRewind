@@ -6,6 +6,11 @@ counts the fixes after it. Newest version first.
 Recordings stay readable in every newer version. Some features only work in recordings made with a version that
 has them (marked "new recordings only").
 
+## 0.9.10
+
+- **Logo:** GameRewind has its own icon (a rewind arrow in #18759e on black) – in the mod list, on the OneConfig mod
+  card and in the README. The master file is `branding/logo.svg`.
+
 ## 0.9.9
 
 - **Fixed:** with "Long lines in the overview move" on, rows of the recordings overview could show above and below the
