@@ -80,7 +80,7 @@ On a German keyboard **+** and **-** are the keys labelled so; elsewhere **=** a
 ## Credits
 
 Inspired by [ReplayMod](https://www.replaymod.com/) – GameRewind plays replays back the same way (through a simulated
-connection to the game), but contains no code from it.
+connection to the game).
 
 ## AI disclosure
 
