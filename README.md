@@ -77,6 +77,11 @@ On a German keyboard **+** and **-** are the keys labelled so; elsewhere **=** a
 - [ARCHITECTURE.md](ARCHITECTURE.md) – design, file format, decisions and measurements
 - [devtools/README.md](devtools/README.md) – analysis tools used during development
 
+## Credits
+
+Inspired by [ReplayMod](https://www.replaymod.com/) – GameRewind plays replays back the same way (through a simulated
+connection to the game), but contains no code from it.
+
 ## AI disclosure
 
 GameRewind was made with AI assistance: most of the code and the documentation were written by Claude
