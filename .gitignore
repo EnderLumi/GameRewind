@@ -1,0 +1,26 @@
+# Build output
+build/
+out/
+fertig/
+.gradle/
+.kotlin/
+run/
+
+# Logs and local files (build logs, your own paths)
+logs/
+*.log
+mods-ordner.txt
+devrefs/
+
+# Recordings, clips and videos (they contain other players' names and chat)
+*.grw
+*.grw.part
+*.mp4
+
+# IDE and system files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

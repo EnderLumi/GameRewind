@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "gamerewind",
+  "version": "${version}",
+  "name": "GameRewind",
+  "description": "v${version} - Record your gameplay client-side to review and analyse every detail (packets no video)",
+  "authors": ["EnderLumi"],
+  "license": "GPL-3.0-or-later",
+  "environment": "client",
+  "mixins": [
+    "gamerewind.mixins.json"
+  ],
+  "entrypoints": {
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "dev.gamerewind.GameRewind"
+      }
+    ]
+  },
+  "depends": {
+    "minecraft": "1.8.9",
+    "java": ">=25",
+    "fabricloader": "*",
+    "fabric-language-kotlin": "*",
+    "oneconfig": ">=1.11.0"
+  }
+}

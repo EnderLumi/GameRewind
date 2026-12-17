@@ -1,0 +1,42 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.gamerewind.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "Mixin_Connection",
+    "Mixin_ClientPlayerEntity",
+    "Mixin_GameMenuScreen",
+    "ScreenAccessor",
+    "Mixin_Minecraft",
+    "Mixin_ProgressRenderer",
+    "Mixin_EntityRenderDispatcher",
+    "Mixin_GameRenderer",
+    "GameRendererAccessor",
+    "ClientWorldAccessor",
+    "Mixin_PlayerEntity",
+    "Mixin_GameGui",
+    "Mixin_SpectatorGui",
+    "Mixin_LocalClientPlayerEntity",
+    "Mixin_World",
+    "Mixin_ClientPlayerInteractionManager",
+    "Mixin_SoundManager",
+    "GameGuiAccessor",
+    "ChatGuiAccessor",
+    "Mixin_ClientPlayNetworkHandler",
+    "Mixin_HudManager",
+    "MinecraftAccessor",
+    "WorldRendererAccessor",
+    "Mixin_WorldRenderer",
+    "Mixin_TickTimer",
+    "Mixin_ParticleManager",
+    "Mixin_ItemInHandRenderer",
+    "PlayerEntityAccessor",
+    "Mixin_Entity",
+    "Mixin_NotificationsRenderer",
+    "Mixin_PolyHitbox"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

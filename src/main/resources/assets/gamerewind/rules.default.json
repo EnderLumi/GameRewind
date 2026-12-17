@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "about": "GameRewind game detection. To add a server, put a file with one server object (like the ones below) into the folder servers/ next to this file – it is added to these rules, and replaces a server of the same name. To change everything, copy this file to rules.json in the same folder and edit the copy (this file is rewritten at every start). Sources: chat (each line), chatMessage (whole message), title, subtitle, actionbar, sidebar (each changed line), worldChange, hypixelGame. {player} = your name. Named groups (?<mode>…) (?<map>…) (?<opponent>…) (?<kit>…) (?<team>…) are kept as game details; a start rule can also give fixed details (\"set\": {\"mode\": \"Event\"}); an info rule with \"withinS\": 2 counts only in the first 2 s of a game (never for the next one). Marker types: GAME_START, KILL, DEATH, OBJECTIVE, OTHER (the first marker rule that matches a line counts). Result rules say whether you won: \"result\": WIN, LOSS or DRAW – the last matching line of the game counts. Every game shorter than 10 s is thrown away; if the server has a GAME_START marker, also a game without any marker that lasted less than neverBeganWithinS (default 15 s) – the match never began.",
+  "servers": [
+    {
+      "name": "Minemen Club",
+      "addressRegex": "(^|\\.)mine(men|man)\\.club$",
+      "about": "Measured (M7) in the client's chat of two weeks (650 matches in 29 logs, own replays left out), his detection log and 28 recordings. A match always starts with one message '<header> / Map: … / Opponent(s): … / Ping: …' – header 'Unranked Match' (queue), '<kit> Duel' (/duel) or 'Party Split' (party); queue matches are preceded by '<kit> / Ping Range / Searching for match...'. It ends with 'Match Results (Click to view)' (643 of 650, incl. the opponent forfeiting) and the title VICTORY!/DEFEAT!; the rest: you forfeited ('<you> forfeited.', no results), the match was cancelled before it started (you are queued again: 'Searching for match...'), or you were back in the lobby ('To play, right click your sword.'). 60 of the 650 never got past the 5-s countdown ('Match started!' never came – mostly the opponent forfeited): because these rules have a GAME_START marker, such a match is thrown away if it ended within 15 s. 0.9.4 (his detection log of 15 days, 386 games): every match that began has a message right after 'Match started!' with the kit and what to do ('Bed Fight / Break the other team's bed …', 324 of 324: Bed Fight, Fireball Fight, Block Fight, Bridge, Boxing, Top Fight, Stick Fight, Classic, Archer) – the kit of every match, also after 'Play again' (no queue message then: 100 of his games showed only 'Unranked Match'). Every finished match has the title VICTORY! or DEFEAT!. Events (Sumo Event, 14 Dec 12:47): '<you> joined the event.' – rounds 'Round N: A vs. B' – '<X> was eliminated by <Y>. (n/100)'; when you are out: 'Spectating Event / Event: Sumo' and '<you> was eliminated by …'. The lobby's sidebar line '● Wins: …' (never seen during a match) means you are back in the lobby – also after leaving an event. 0.9.5 – tournaments (15 Dec 22:15, No Debuff, not recorded): a tournament match starts with 'Tournament Match' and its map and opponent as lines of their own (not one message like 'Unranked Match'), then a box 'Tournament / Mode / Round: 16th-Finals'; duel requests send such lines too, at any time – so these count only in the first 2 s of a game (withinS). Every match of a tournament is a recording of its own; the end is the usual 'Match Results'. 0.9.7 – Sumo (16 Dec 20:44–20:45, 7 games): a round is often decided within seconds of 'Match started!' – 4 of 7 ended 8.2–9.9 s after 'Unranked Match' (5 s of it the countdown) and were thrown away by the minimum length (then 10 s, now 9 s for every game); shortGames keeps Sumo games at any length once 'Match started!' came.",
+      "start": [
+        {
+          "source": "chatMessage",
+          "regex": "^(?<mode>[^\\n]+)\\n\\W*Map: (?<map>[^\\n]+)\\n\\W*Opponents?: (?<opponent>[^\\s(,]+)"
+        },
+        {
+          "source": "chat",
+          "regex": "^(?<mode>Tournament Match)$"
+        },
+        {
+          "source": "chat",
+          "regex": "^{player} joined the event\\.",
+          "set": {
+            "mode": "Event"
+          }
+        }
+      ],
+      "end": [
+        {
+          "source": "chat",
+          "regex": "^Match Results"
+        },
+        {
+          "source": "title",
+          "regex": "^(VICTORY|DEFEAT|DRAW)!$"
+        },
+        {
+          "source": "chat",
+          "regex": "^{player} forfeited\\.$"
+        },
+        {
+          "source": "chat",
+          "regex": "^Searching for match\\.\\.\\.$"
+        },
+        {
+          "source": "chat",
+          "regex": "^\\W*To play, right click your sword\\.$"
+        },
+        {
+          "source": "chat",
+          "regex": "^{player} was eliminated by "
+        },
+        {
+          "source": "sidebar",
+          "regex": "^● Wins: [\\d,]+$"
+        }
+      ],
+      "endDelayS": 3,
+      "shortGames": ["\\bSumo\\b"],
+      "info": [
+        {
+          "source": "chatMessage",
+          "regex": "(?s)^(?<kit>[^\\n]+?)\\s*\\n.*Searching for match"
+        },
+        {
+          "source": "chat",
+          "regex": "^\\W*Map: (?<map>.+)$",
+          "withinS": 2
+        },
+        {
+          "source": "chat",
+          "regex": "^\\W*Opponents?: (?<opponent>[^\\s(,]+)",
+          "withinS": 2
+        },
+        {
+          "source": "chat",
+          "regex": "^\\W*Round: (?<round>.+)$",
+          "withinS": 2
+        },
+        {
+          "source": "chatMessage",
+          "regex": "^(?<kit>[A-Z][\\w'+ ]{1,30})\\n[A-Z][^\\n]{10,}[!)]$"
+        },
+        {
+          "source": "chat",
+          "regex": "^\\W*Event: (?<kit>.+)$"
+        },
+        {
+          "source": "chat",
+          "regex": "^Round \\d+: {player} vs\\. (?<opponent>\\S+)$"
+        },
+        {
+          "source": "chat",
+          "regex": "^Round \\d+: (?<opponent>\\S+) vs\\. {player}$"
+        }
+      ],
+      "markers": [
+        {
+          "source": "chat",
+          "regex": "^Match started!$",
+          "type": "GAME_START"
+        },
+        {
+          "source": "chat",
+          "regex": "^Round started!$",
+          "type": "OTHER"
+        },
+        {
+          "source": "chat",
+          "regex": "^Round \\d+: ({player} vs\\. \\S+|\\S+ vs\\. {player})$",
+          "type": "GAME_START"
+        },
+        {
+          "source": "chat",
+          "regex": "Bed was destroyed by",
+          "type": "OBJECTIVE"
+        },
+        {
+          "source": "chat",
+          "regex": "^{player} scored!$",
+          "type": "OBJECTIVE"
+        },
+        {
+          "source": "chat",
+          "regex": "^\\S+ scored!$",
+          "type": "OTHER"
+        },
+        {
+          "source": "chat",
+          "regex": "^{player} (was |fell )",
+          "type": "DEATH"
+        },
+        {
+          "source": "chat",
+          "regex": " by {player}!( FINAL KILL)?$",
+          "type": "KILL"
+        },
+        {
+          "source": "chat",
+          "regex": "^\\S+ was eliminated by {player}\\.",
+          "type": "KILL"
+        }
+      ],
+      "result": [
+        {
+          "source": "title",
+          "regex": "^VICTORY!$",
+          "result": "WIN"
+        },
+        {
+          "source": "title",
+          "regex": "^DEFEAT!$",
+          "result": "LOSS"
+        },
+        {
+          "source": "title",
+          "regex": "^DRAW!$",
+          "result": "DRAW"
+        },
+        {
+          "source": "chat",
+          "regex": "^{player} forfeited\\.$",
+          "result": "LOSS"
+        },
+        {
+          "source": "chat",
+          "regex": "^{player} was eliminated by ",
+          "result": "LOSS"
+        }
+      ]
+    },
+    {
+      "name": "Hypixel",
+      "addressRegex": "(^|\\.)hypixel\\.net$",
+      "about": "Start/end from the Hypixel Mod API location (through OneConfig): a game server (mode, no lobby). The end titles (Bed Wars Duels: VICTORY!/DEFEAT!, seen in the client's detection log) end the recording a few seconds after the game instead of when you leave the server. Markers from the client's detection log (Bed Wars Duels): 'BED DESTRUCTION > …', '<you> was knocked into the void by X. FINAL KILL!', 'X fell into the void.' M9: you are in a game's waiting room as soon as the location says so – the client left one after 5 s (10 Dec, 02:13) and it was saved. Every game in his detection log begins with Hypixel's header box (a chat line of '▬▬▬…' right after 'The game starts in 1 second!'), so that box is the GAME_START marker; a game without it (or any kill, death, bed) is thrown away if it ends within 5 minutes – leaving a waiting room. 0.9.4 results (his detection log, 22 games): VICTORY! = won; DEFEAT! (Duels) and GAME OVER! (Bed Wars) = lost; 'You have been eliminated!' = your team is out (5 games, never in a won game – 'You will no longer respawn!' alone is not: once his team still won).",
+      "start": [
+        {
+          "source": "hypixelGame"
+        }
+      ],
+      "end": [
+        {
+          "source": "hypixelGame"
+        },
+        {
+          "source": "title",
+          "regex": "^(VICTORY|DEFEAT|GAME OVER)!$"
+        }
+      ],
+      "endDelayS": 3,
+      "shortGames": ["\\bSumo\\b"],
+      "neverBeganWithinS": 300,
+      "ignoreGameTypes": [
+        "SKYBLOCK",
+        "HOUSING",
+        "PIT",
+        "REPLAY",
+        "SMP"
+      ],
+      "info": [],
+      "markers": [
+        {
+          "source": "chat",
+          "regex": "^▬{10,}$",
+          "type": "GAME_START"
+        },
+        {
+          "source": "chat",
+          "regex": "^BED DESTRUCTION",
+          "type": "OBJECTIVE"
+        },
+        {
+          "source": "chat",
+          "regex": "^{player} (was |fell |died)",
+          "type": "DEATH"
+        },
+        {
+          "source": "chat",
+          "regex": " by {player}\\.( FINAL KILL!)?$",
+          "type": "KILL"
+        }
+      ],
+      "result": [
+        {
+          "source": "title",
+          "regex": "^VICTORY!$",
+          "result": "WIN"
+        },
+        {
+          "source": "title",
+          "regex": "^(DEFEAT|GAME OVER)!$",
+          "result": "LOSS"
+        },
+        {
+          "source": "chat",
+          "regex": "^You have been eliminated!$",
+          "result": "LOSS"
+        }
+      ]
+    }
+  ]
+}
