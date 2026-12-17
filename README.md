@@ -89,7 +89,7 @@ GameRewind was made with AI assistance: most of the code and the documentation w
 
 ## License
 
-GPL-3.0-or-later, see [LICENSE](LICENSE). Author: EnderLumi.
+GPL-3.0, see [LICENSE](LICENSE). Author: EnderLumi.
 
 Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Not affiliated with
 Hypixel, Minemen Club or Polyfrost.
